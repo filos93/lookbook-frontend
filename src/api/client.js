@@ -62,10 +62,13 @@ export async function fetchProducts() {
 }
 
 export async function createProduct(data) {
+  // Rimuove eventuali campi read-only (status) rifiutati con 400 dal backend
+  const { status, ...safePayload } = data;
+
   const res = await fetch(`${API_BASE}/products`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(data),
+    body: JSON.stringify(safePayload),
   });
   return handleResponse(res, 'Errore durante la creazione del prodotto');
 }

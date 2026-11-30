@@ -89,18 +89,18 @@ cp .env.example .env
 ```
 
 ```env
-# Leave as /api during local development to use the Vite proxy
-VITE_API_BASE_URL=/api
+# Leave unset during local development to use the Vite proxy (/api -> http://localhost:3000)
+VITE_API_URL=
 
-# Example production endpoint:
-# VITE_API_BASE_URL=https://your-lookbook-api.onrender.com/api
+# Example production endpoint (origin without trailing /api):
+# VITE_API_URL=[https://your-lookbook-api.onrender.com](https://your-lookbook-api.onrender.com)
 ```
 
 ### 3. Installation & Development Server
 
 ```bash
 # Clone the repository
-git clone https://github.com/filos93/lookbook-frontend.git
+git clone [https://github.com/filos93/lookbook-frontend.git](https://github.com/filos93/lookbook-frontend.git)
 cd lookbook-frontend
 
 # Install dependencies
